@@ -1,0 +1,8 @@
+{
+  "TITLE": "CHIBA R1 · Gravity Step",
+  "ROOM_NAME": "Gravity Step",
+  "LOAD_TEXT": "CHIBA R1 · Room 5 · intended gameplay visualization, not build capture.<br>Layout from the {{REV}} blockout ({{PLATE_NO}}); timings, gravity values and jump reach are tuning proposals.",
+  "EDIT_HINT": "drag covers, platforms and the 2 g ⇄ 1 g button on the floor (height is locked)",
+  "FAIL_LABEL": "Show missed jump",
+  "META": "Room owner: Guyllaume Demers · {{PLATE}} · {{SIZE}}"
+}

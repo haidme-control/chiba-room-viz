@@ -1,0 +1,118 @@
+{
+  "_about": [
+    "Ceiling Run (CHIBA R1 · Room 4) layout: every number taken from the plate, named as in the brief. A new plate revision = edit this file, rebuild, run tools/check_room.py.",
+    "Plate frame, as Gundy's plates draw it: x = metres east from the west wall (door A), y = metres north from the SOUTH wall, h = height above the floor.",
+    "Rectangles: corner + size {x, y, w, d} (w along x, d along y), or relative {at, w, d} (centre given by a position spec).",
+    "Wall items: {wall: N|S, x, w, h}; they stay on their wall when the room is resized. Doors: {wall: W|E, y, w}.",
+    "Position specs (route, at): 'NAME[.part] e1.2 n0.5 …'. NAME = any named object (C1…C6, S, A, B, E, F, P1…P3, ramp). part: c (centre, default), W/E/N/S = standing spot 0.5 m out from that side, NW/NE/SW/SE = the same at a corner, plus F.pit, ramp.low, ramp.top. Offsets: e/w/n/s metres east/west/north/south, u/d up/down.",
+    "Covers and S are draggable in Edit layout: specs that name them follow the live position."
+  ],
+  "plate": "Plate 04", "rev": "Rev 13", "source": "Solo Blockout",
+  "room": {"length": 48, "width": 12, "height": 9},
+
+  "doors": {
+    "A": {"wall": "W", "y": 6, "w": 3, "label": "A / IN"},
+    "B": {"wall": "E", "y": 6, "w": 3, "label": "B / OUT"}
+  },
+
+  "covers": {
+    "C1": {"x": 6,  "y": 3, "w": 2.7, "d": 1.4, "h": 2.1, "skin": "yellow"},
+    "C2": {"x": 14, "y": 8, "w": 2.7, "d": 1.4, "h": 2.1, "skin": "orange"},
+    "C3": {"x": 22, "y": 5, "w": 2.7, "d": 1.4, "h": 2.1, "skin": "yellow", "label": "C3 · ISLAND", "title": "Middle island C3"},
+    "C4": {"x": 30, "y": 9, "w": 2.7, "d": 1.4, "h": 2.1, "skin": "yellow"},
+    "C5": {"x": 37, "y": 3, "w": 2.7, "d": 1.4, "h": 2.1, "skin": "orange"},
+    "C6": {"x": 42, "y": 8, "w": 2.7, "d": 1.4, "h": 2.1, "skin": "orange"}
+  },
+  "S": {"at": "C3 n1.6", "w": 0.8, "d": 0.6, "h": 0.55, "_note": "salvage chest, behind the middle island (plate: 23, 7)"},
+
+  "F": {"x": 16, "y": 3, "w": 3, "d": 3, "rim": 0.6, "_note": "fake floor; only the centre (inside the 0.6 m rim) drops"},
+  "ramp": {"y": 0.4, "d": 1.4, "len": 4, "pit": 2.4, "_note": "not on the plate: service channel under F (2.4 m deep) and a ramp back up, starting at the east edge of F's hole"},
+  "E": {"x": 23, "y": 3, "w": 3.6, "d": 1, "_note": "electric strip; zigzag 23 → 24.2 → 25.4 → 26.6 between y 3 and 4"},
+
+  "panels": {
+    "P1": {"wall": "N", "x": 9,  "w": 3, "h": 3, "barrel": 1.1},
+    "P2": {"wall": "S", "x": 27, "w": 3, "h": 3, "barrel": 1.1, "shutter": true},
+    "P3": {"wall": "N", "x": 39, "w": 3, "h": 3, "barrel": 1.1, "shutter": true}
+  },
+
+  "fields": {
+    "ceiling": {"x": 15, "y": 3, "w": 18, "d": 6},
+    "N": {"x0": 9, "x1": 39},
+    "S": {"x0": 30.2, "x1": 39}
+  },
+
+  "waveBudget": [6, 8, 10],
+  "robots": [
+    {"id": "R1",  "wave": 1, "on": "floor",   "x": 11,   "y": 9.5},
+    {"id": "R2",  "wave": 1, "on": "floor",   "x": 14.5, "y": 4.8},
+    {"id": "R3",  "wave": 1, "on": "floor",   "x": 19.6, "y": 5.1},
+    {"id": "R4",  "wave": 1, "on": "floor",   "x": 20.5, "y": 2.8},
+    {"id": "R5",  "wave": 1, "on": "floor",   "x": 25,   "y": 9},
+    {"id": "R6",  "wave": 1, "on": "floor",   "x": 26,   "y": 1.5},
+    {"id": "R7",  "wave": 2, "on": "ceiling", "x": 18,   "y": 4},
+    {"id": "R8",  "wave": 2, "on": "ceiling", "x": 27,   "y": 7},
+    {"id": "R9",  "wave": 2, "on": "ceiling", "x": 33,   "y": 8},
+    {"id": "R10", "wave": 2, "on": "floor",   "x": 33,   "y": 7.2, "_note": "plate sample 33, 6; 1.2 m north so her beat-5 shots from C3 clear E coil 2"},
+    {"id": "R11", "wave": 2, "on": "floor",   "x": 29,   "y": 2.2},
+    {"id": "R12", "wave": 2, "on": "ceiling", "x": 16,   "y": 7.5},
+    {"id": "R13", "wave": 3, "on": "N",       "x": 24,   "h": 6},
+    {"id": "R14", "wave": 3, "on": "S",       "x": 34,   "h": 3},
+    {"id": "R15", "wave": 3, "on": "N",       "x": 12,   "h": 4.8},
+    {"id": "R16", "wave": 3, "on": "ceiling", "x": 30,   "y": 4.5},
+    {"id": "R17", "wave": 3, "on": "floor",   "x": 31,   "y": 2.4},
+    {"id": "R18", "wave": 3, "on": "floor",   "x": 40,   "y": 6},
+    {"id": "R19", "wave": 3, "on": "N",       "x": 37,   "h": 4},
+    {"id": "R20", "wave": 3, "on": "floor",   "x": 43,   "y": 6.8}
+  ],
+
+  "route": {
+    "start":        "A e0.8",
+    "w1_step":      "A e3.2 s0.7",
+    "c1_peek":      "C1.W n1.3",
+    "c1_c2_run":    "C1 e3.05 n2.1",
+    "c2_roll_to":   "C2 w2.25 s1.7",
+    "c2_peek":      "C2.W s1.3",
+    "c2_out":       "C2 w1.65 s1.5",
+    "to_island":    "C3 w3.85 n1.5",
+    "c3_peek":      "C3.W n1",
+    "s_pick":       "S w0.95",
+    "c3_w_north":   "C3.W w0.05 n1.3",
+    "c3_w_south":   "C3.W w0.05 s1.9",
+    "e_look":       "E e5.2",
+    "e_west":       "E.W w0.1",
+    "e_east":       "E.E e0.9",
+    "past_e":       "E.E e2.7 n0.9",
+    "c4_roll_to":   "C4 w2.05 s1.5",
+    "c4_nw":        "C4.NW w0.05",
+    "c4_peek":      "C4.N w0.55",
+    "c4_lean":      "C4.W w0.1 s0.5",
+    "c4_ne":        "C4.NE e0.05",
+    "c5_approach":  "C5.NW w0.75 n0.6",
+    "c5_peek":      "C5.W n1",
+    "c5_sw":        "C5.SW w0.15 s0.4",
+    "c5_s":         "C5.S s0.4",
+    "c5_edge":      "C5.SE w0.05 n0.15",
+    "c5_brace":     "C5.S e0.25",
+    "c5_out":       "C5.SE e0.55 s0.2",
+    "b_run":        "B w4.5 s2.9",
+    "b_door":       "B w1",
+    "b_out":        "B e2.5",
+    "fail_cut":     "F w1.9 n1.1",
+    "fail_step":    "F w0.3 n0.1",
+    "fail_land":    "F.pit s0.1",
+    "fail_look":    "F.pit s3.5",
+    "pit_south":    "F.pit s3.4",
+    "ramp_low":     "ramp.low",
+    "ramp_out":     "ramp.top e0.3"
+  },
+
+  "decor": {
+    "floorTiles": [
+      ["floor_cable_channel_variant", 7, 0], ["floor_cable_channel_variant", 8, 0], ["floor_cable_channel_variant", 9, 0],
+      ["floor_cable_channel_variant", 10, 0], ["floor_cable_channel_variant", 11, 0],
+      ["floor_grate_variant", 3, 2], ["floor_grate_variant", 13, 3], ["floor_grate_variant", 5, 0],
+      ["floor_service_spine_variant", 1, 1], ["floor_service_spine_variant", 10, 2], ["floor_service_spine_variant", 14, 1]
+    ],
+    "_floorTiles": "single 3 × 3 m variant tiles on the 3 m grid: [texture, column from A, row from the north wall]; keep them off F, E, the ramp slot and the door marks"
+  }
+}

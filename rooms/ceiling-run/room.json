@@ -1,0 +1,8 @@
+{
+  "TITLE": "CHIBA R1 · Ceiling Run",
+  "ROOM_NAME": "Ceiling Run",
+  "LOAD_TEXT": "CHIBA R1 · Room 4 · intended gameplay visualization, not build capture.<br>Layout from the {{REV}} blockout ({{PLATE_NO}}). Wave timers run compressed; wave sizes, timings and distances are tuning proposals.",
+  "EDIT_HINT": "drag the six covers (C3 = middle island) and salvage S on the floor (height is locked)",
+  "FAIL_LABEL": "Show failure case (floor drop → death)",
+  "META": "Room owner: John Han · {{PLATE}} · {{SIZE}}"
+}

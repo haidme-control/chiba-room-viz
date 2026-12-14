@@ -1,0 +1,8 @@
+{
+  "TITLE": "CHIBA R1 · The Wrong Wall",
+  "ROOM_NAME": "The Wrong Wall",
+  "LOAD_TEXT": "CHIBA R1 · Room 2 · intended gameplay visualization, not build capture.<br>Layout from the {{REV}} blockout ({{PLATE_NO}}); throw arcs, field strength and the 3-miss budget are tuning proposals.",
+  "EDIT_HINT": "drag the supply bins, targets T1/T2, the bonus hood S and the PRESS pedestal (height is locked); arcs re-solve live",
+  "FAIL_LABEL": "Show hull breach (3 misses)",
+  "META": "Room owner: Chris Gundy · {{PLATE}} · {{SIZE}}"
+}

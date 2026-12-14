@@ -1,0 +1,42 @@
+{
+  "_about": [
+    "Room layout: every number from the plate, named as in the brief. A new plate revision = edit this file, python build.py <room>, python tools/check_room.py <room>.",
+    "Plate frame, as Gundy's plates draw it: x = metres east from the west wall (door A), y = metres north from the SOUTH wall, h = height above the floor. World z = width/2 − y.",
+    "Rectangles: corner + size {x, y, w, d} (w along x, d along y), or relative {at, w, d}. Doors: {wall: W|E, y, w} (y = south edge of the door). Wall items: {wall: N|S, x, w, h}.",
+    "Position specs (route, at): 'NAME[.part] e1.2 n0.5 …'. NAME = a named object (C1, C2, A, B …). part: c (centre), W/E/N/S = standing spot 0.5 m out from that side, NW/NE/SW/SE = the same at a corner. Offsets e/w/n/s/u/d in metres.",
+    "Robots: {id, wave, on: floor|ceiling|N|S, x, y (floor/ceiling) or h (wall height)} or {…, at: spec}. Beats use the ids (R1 …) and the route names, never coordinates. Fields starting with _ are comments."
+  ],
+  "plate": "Plate 0N", "rev": "Rev 12", "source": "Solo Blockout",
+  "room": {"length": 24, "width": 14, "height": 10},
+
+  "doors": {
+    "A": {"wall": "W", "y": 5.5, "w": 3, "label": "IN"},
+    "B": {"wall": "E", "y": 5.5, "w": 3, "label": "OUT"}
+  },
+
+  "covers": {
+    "C1": {"x": 5.8,  "y": 4.95, "w": 2.4, "d": 1.1, "h": 1.25},
+    "C2": {"x": 11.8, "y": 8.45, "w": 2.4, "d": 1.1, "h": 1.25}
+  },
+
+  "zones": {
+    "far_side": {"between": ["C2", "B"], "pad": 2.5, "aim": ["c1_back", "c2_back"], "_note": "the floor between C2 and exit B; the hero fights them from behind C1 and C2"}
+  },
+  "_zones": "Robots by zone: a robot with \"zone\" instead of x/y gets a spot chosen when the room loads (and after Edit layout): not on cover or a keep-out, 1.6 m from other robots, a clear firing line to the aim point(s), spread out. Zone forms: {x,y,w,d} · {x0,x1,y0,y1} · {between:[A,B], pad} · {at, w, d}; on: floor | ceiling | N | S (walls: x0, x1, h:[lo,hi]).",
+  "robots": [
+    {"id": "R1", "wave": 1, "zone": "far_side"},
+    {"id": "R2", "wave": 1, "zone": "far_side"}
+  ],
+
+  "textures": {},
+  "_textures": "Textures this room needs that Framework/textures does not have yet: {\"floor_ice_slick\": {\"what\": \"frosted steel deck plates, thin ice in the seams\", \"tile\": \"3 × 3 m\"}}. Name them in room.js with texMat('floor_ice_slick')||<procedural>. build.py lists them in check/<room>/textures.md and writes texture_request.txt for ChatGPT.",
+
+  "route": {
+    "start":    "A e0.8",
+    "c1_sw":    "C1.SW",
+    "c1_back":  "C1.S n0.05",
+    "c1_se":    "C1.SE",
+    "c2_back":  "C2.S n0.05",
+    "exit":     "B w0.5"
+  }
+}

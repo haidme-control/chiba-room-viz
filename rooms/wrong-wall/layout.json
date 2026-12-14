@@ -1,0 +1,127 @@
+{
+  "_about": [
+    "The Wrong Wall (CHIBA R1 · Room 2) layout: every number of the room, named as in the brief / Plate 02. A new plate revision = edit this file, python build.py wrong-wall, python tools/check_room.py wrong-wall.",
+    "Plate frame, as Gundy's plates draw it: x = metres east from the west wall (door IN), y = metres north from the SOUTH wall (the gallery wall), h = height above the floor. World z = 6 − y. The target wall with the hull panels is the NORTH wall (y 12).",
+    "Rectangles: corner + size {x, y, w, d} (w along x, d along y) or {at, w, d}. Doors IN / OUT: {wall: W|E, y, w}; bulkhead doors D1 / D2: {x, y, w}. Wall items: {wall: N, x, w, h}.",
+    "Position specs (route): 'NAME[.part] e1.2 n0.5 …'. Names: IN, D1, D2, OUT (doors), bin1–bin3 (supply bins), T1, T2 (target docks), S (bonus hood), notch (aperture wall), CRADLE, PRESS, EMIT (bay-3 emitter), B1–B3 (hull panels, at their centre height). part: c (centre), W/E/N/S = 0.5 m out from that side, NW/NE/SW/SE corners. Offsets e/w/n/s/u/d in metres.",
+    "VALUES = the room as built and approved (the published page, Dec 7). Where Plate 02 (Solo Blockout Rev 12) differs, the plate's numbers are kept next to it in \"_plate\" — switching to them is a decision for Orlin (it changes the room).",
+    "Targets T1, T2, S, T3 are docked robots (robots list: x, y, h = height of the robot's root, inv = hangs upside down, scale). They never move or fire."
+  ],
+  "plate": "Plate 02", "rev": "Rev 12", "source": "Solo Blockout",
+  "room": {"length": 36, "width": 12, "height": 6},
+
+  "bays": [
+    {"x": 0,  "w": 12, "label": "BAY 1", "labelAt": [2.2, 0.8]},
+    {"x": 12, "w": 12, "label": "BAY 2", "labelAt": [14.2, 0.8]},
+    {"x": 24, "w": 12, "label": "BAY 3", "labelAt": [26.2, 0.4]}
+  ],
+  "gallery": {"y0": 0, "y1": 3, "walkY": 1.55, "_note": "player gallery y 0–3; the line at y 3 is a player-only blocker (grenades pass), posts every 2.85 m from x A+0.6; the hero walks along y 1.55"},
+  "fields": {
+    "_note": "per bay, bands across the throw field (y 3–12); dir down = ship-down (teal), up = up-field (violet). shutter: the band only exists while the bay-3 shutter is latched open. Galleries are ship-down throughout.",
+    "bands": [
+      [{"y0": 3, "y1": 12, "dir": "down"}],
+      [{"y0": 3, "y1": 6, "dir": "down"}, {"y0": 6, "y1": 12, "dir": "up"}],
+      [{"y0": 3, "y1": 6, "dir": "down"}, {"y0": 6, "y1": 9, "dir": "up", "shutter": true}, {"y0": 9, "y1": 12, "dir": "down"}]
+    ]
+  },
+
+  "doors": {
+    "IN":  {"wall": "W", "y": 0.03, "w": 3, "label": "IN",  "_plate": {"y": 0, "w": 3}, "_note": "door centres 3 cm north of the gallery centre so the south post is not coplanar with the gallery wall"},
+    "OUT": {"wall": "E", "y": 0.03, "w": 3, "label": "OUT", "_plate": {"y": 0, "w": 3}}
+  },
+  "bulkheads": {
+    "_note": "solid over the throw field (y 3.15–12), door + lintel (h 3–6) over the gallery; they separate play spaces, not the pressure trunk",
+    "D1": {"x": 12, "y": 0.03, "w": 3, "t": 0.3, "label": "D1", "opens": "T1"},
+    "D2": {"x": 24, "y": 0.03, "w": 3, "t": 0.3, "label": "D2", "opens": "T2"}
+  },
+
+  "panels": {
+    "_note": "breakable 3 × 3 m rust panels on the target wall, one per bay, east of the target (plate: x A+9 … A+12, h 0–3)",
+    "B1": {"wall": "N", "x": 9,  "w": 3, "h": 3},
+    "B2": {"wall": "N", "x": 21, "w": 3, "h": 3},
+    "B3": {"wall": "N", "x": 33, "w": 3, "h": 3}
+  },
+  "missBudget": 3,
+
+  "recess": {"x": 30.2, "w": 1.6, "h0": 2.0, "h1": 3.5, "depth": 1, "_note": "T3 receiver recess behind the target wall, cyan sill lines at h 1.95 / 3.55"},
+
+  "bins": {
+    "_note": "infinite-grenade supply bins, one per gallery; drag along x only (bay x + 2 … + 10.4)",
+    "bin1": {"x": 5,  "y": 0.4, "w": 1, "d": 0.8, "h": 0.6, "bay": 0, "_plate": {"x": 5,  "y": 0.3, "w": 1, "d": 0.8, "h": 0.9}},
+    "bin2": {"x": 17, "y": 0.4, "w": 1, "d": 0.8, "h": 0.6, "bay": 1, "_plate": {"x": 17, "y": 0.3, "w": 1, "d": 0.8, "h": 0.9}},
+    "bin3": {"x": 29, "y": 0.4, "w": 1, "d": 0.8, "h": 0.6, "bay": 2, "_plate": {"x": 29, "y": 0.3, "w": 1, "d": 0.8, "h": 0.9}},
+    "drag": [2.0, 10.4]
+  },
+
+  "docks": {
+    "_note": "brackets the targets are docked on; drag along x only (bay x + 1.2 … + 8). T1 sits on a ledge (top 1.4), T2 hangs under a bracket (its field points up).",
+    "T1": {"x": 6.25,  "y": 10.7, "w": 1.5, "d": 1.2, "kind": "ledge",   "_plate": {"x": 7, "y": 11.8, "h": 2.7, "_note": "plate gives the target point only"}},
+    "T2": {"x": 18.25, "y": 10.7, "w": 1.5, "d": 1.2, "kind": "hanging", "_plate": {"x": 19, "y": 11.8, "h": 2.7}},
+    "drag": [1.2, 8.0]
+  },
+
+  "S": {"x": 20.0, "y": 10.225, "w": 1.8, "d": 0.75, "h0": 2.555, "h1": 3.005, "pole": 3.0,
+        "screen": {"dx": -0.2, "dy": -2.0, "w": 3.0, "h": 3.6, "t": 0.16},
+        "drag": {"x": [15.5, 22.3], "y": [8.4, 11.2]},
+        "_plate": {"x": 20, "y": 10.25, "w": 1.8, "d": 0.75, "h0": 2.55, "h1": 3.0, "target": [21, 10.5, 2.3]},
+        "_note": "bonus hood over the small inverted target S. The screen 2 m south of it is not on the plate (marked on the beat): no line from the main throwing spot reaches S."},
+
+  "notch": {"x": 12.0, "y": 4.39, "w": 2.4, "d": 0.12, "recess": {"x0": 12.4, "x1": 14.4, "y0": 3, "y1": 4.4},
+            "_plate": {"throw": [13.5, 2.8], "_note": "plate: offset throw notch on the brass stripe at the west end of bay 2"},
+            "_note": "short recess of the gallery (y 3 – 4.4) with an aperture wall facing the field: solid to h 0.9, slot 0.9–1.9 (brass edges), lintel 1.9–2.4"},
+  "CRADLE": {"x": 14.65, "y": 0.2, "w": 1.1, "d": 0.8, "chuteH": 4.4, "chest": {"w": 0.8, "d": 0.6, "h": 0.55}, "_note": "brass cradle by the bay-2 booth; S hit spawns the room's only container here"},
+  "PRESS": {"x": 25.55, "y": 0.55, "w": 0.9, "d": 0.9, "h": 1.0, "drag": [24.8, 35.2], "_plate": {"x": 25.45, "y": 0.5, "w": 1.1, "d": 1.0, "h": 1.15},
+            "_note": "physical button in bay 3: latches the emitter shutter open (not a timer)"},
+  "EMIT": {"x": 24, "y": 6, "w": 12, "d": 3, "_note": "bay-3 ceiling emitter (violet) and its two-leaf shutter, over the 6–9 band"},
+  "soffit": {"x": 24, "y": 3.0, "w": 12, "d": 0.4, "h0": 4.4, "h1": 6, "_note": "bay-3 soffit over the booth line"},
+  "trunk": {"y": 0.05, "d": 1.0, "h0": 5.0, "h1": 5.9, "vents": [6, 18, 30], "_note": "shared pressure trunk along the top of the gallery wall, through both bulkheads, one vent per bay"},
+
+  "robots": [
+    {"id": "T1", "x": 7,    "y": 11.3,  "h": 1.4,  "yaw": 0, "scale": 1,    "aimH": 2.7},
+    {"id": "T2", "x": 19,   "y": 11.3,  "h": 4.0,  "yaw": 0, "scale": 1,    "inv": true, "aimH": 2.7},
+    {"id": "S",  "x": 20.9, "y": 10.6,  "h": 2.55, "yaw": 0, "scale": 0.38, "inv": true, "aimH": 2.06, "_plate": {"x": 21, "y": 10.5, "h": 2.3}},
+    {"id": "T3", "x": 31,   "y": 12.45, "h": 2.0,  "yaw": 0, "scale": 0.6,  "aimH": 2.75, "aimS": 0.05, "_note": "in the recess, 0.45 m behind the wall line"}
+  ],
+
+  "throws": {
+    "_note": "flight times (s) of the solved throws, tuning values",
+    "T1": 1.15, "T2": 1.6, "S": 1.2, "T3": 1.8, "panel": 1.05, "releaseH": 1.55
+  },
+
+  "textures": {
+    "grenade_supply_bin": {"what": "side panel of an open-top steel supply bin: blue-grey painted steel sheet, hazard-yellow corner guards and a yellow/black hazard band along the top rim, rivet rows, dents and scuffs; no lettering", "tile": "1 × 0.6 m panel (whole image = one side)"},
+    "pressure_trunk_duct": {"what": "side of a large rectangular pressure duct running along the top of a wall: ribbed grey-green sheet metal, bolted flange joint at each end of the tile, small access hatch, light grime and streaks; no lettering", "tile": "4 m long × 1 m tall, tileable left-right"}
+  },
+
+  "decor": {
+    "floorTiles": [["floor_grate_variant", 1, 0], ["floor_service_spine_variant", 3, 0], ["floor_grate_variant", 5, 0], ["floor_service_spine_variant", 7, 0], ["floor_grate_variant", 9, 0], ["floor_service_spine_variant", 11, 0]],
+    "_floorTiles": "[texture, column (3 m from the west wall), row (3 m from the south wall)]: variant tiles in the galleries"
+  },
+
+  "route": {
+    "start":       "IN e0.9 s0.03",
+    "in_walk":     "IN e3 n0.02",
+    "bin1_take":   "bin1 n0.75",
+    "bin1_throw":  "bin1 w1.4 n1.25",
+    "d1_in":       "D1 w1.4 s0.03",
+    "d1_walk":     "D1 e1.2 n0.02",
+    "bin2_take":   "bin2 n0.75",
+    "bin2_throw":  "bin2 w1.4 n1.25",
+    "notch_in":    "notch e1 s1.85",
+    "notch_throw": "notch s0.65",
+    "notch_out":   "notch e1.2 s2.05",
+    "cradle_take": "CRADLE n0.8",
+    "d2_in":       "D2 w1.4 s0.03",
+    "press_nw":    "PRESS.NW",
+    "bin3_take":   "bin3 n0.75",
+    "bin3_throw":  "bin3 w1.4 n1.25",
+    "press":       "PRESS n0.9",
+    "press_n":     "PRESS.N n0.1",
+    "emit_look":   "EMIT n0.5",
+    "fail_brace":  "bin1 w0.2 n2.8",
+    "eject_hole":  "B1 n0.3 d0.3",
+    "eject_out":   "B1 e1 n14 u1",
+    "exit_walk":   "OUT w3 n0.02",
+    "exit":        "OUT w0.4 s0.03"
+  }
+}

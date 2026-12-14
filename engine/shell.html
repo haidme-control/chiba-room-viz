@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="Interactive 3D gameplay visualization of the CHIBA R1 room {{ROOM_NAME}}. Plays the intended gameplay beat by beat in third person, with a timeline, free camera, failure case and an editable room layout. Textured sci-fi industrial blockout in the style of a game design previs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a design-review tool, calm and legible, the HUD of the game it previews
+   IDEA: an in-engine replay viewer with a director's timeline under it
+   PICTURE: the room itself, third-person, filling the screen
+   COLOUR and TYPE: ship slate, hazard amber, half-g cyan, alarm red; Barlow Condensed like the Rev 12 plate
+   LAYOUT: full-bleed 3D, HUD corners, timeline rail at the bottom; stacks on phones */
+:root{--ink:#e9eef1;--dim:#9fb0ba;--panel:rgba(14,20,26,.78);--line:rgba(160,190,205,.22);--amber:#ffb627;--cyan:#38e1e6;--red:#ff4d42;--green:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b1015;color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0}
+canvas.gl{display:block;width:100%;height:100%}
+.hud{position:fixed;pointer-events:none;font-family:"Barlow Condensed",sans-serif}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(6px)}
+#grav{top:14px;left:14px;padding:10px 16px 12px;min-width:150px}
+#grav .lab{font-size:13px;color:var(--dim);letter-spacing:.02em}
+#grav .val{font-size:46px;font-weight:700;line-height:1;transition:color .3s}
+#grav .sub{font-size:13px;color:var(--dim)}
+#press{top:118px;left:14px;padding:8px 14px;display:none;font-size:15px;font-weight:600}
+#press i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+#bar{top:162px;left:14px;padding:8px 14px;width:190px;display:none}
+#bar .t{font-size:13px;color:var(--dim)}#bar .track{height:8px;background:#26323a;border-radius:4px;margin-top:6px;overflow:hidden}#bar .fill{height:100%;width:0;background:var(--amber)}
+#obj{top:14px;left:50%;transform:translateX(-50%);padding:10px 18px;text-align:center;max-width:min(620px,52vw)}
+#obj .n{font-size:13px;color:var(--amber);font-weight:600}
+#obj .h{font-size:26px;font-weight:700;line-height:1.1}
+#obj .w{font:600 12px Barlow,sans-serif;color:var(--amber);margin-top:4px;opacity:.9}
+#cap{left:14px;bottom:122px;padding:10px 16px;max-width:min(430px,36vw);font:500 15px/1.4 Barlow,sans-serif;text-align:left;transition:opacity .25s}
+#note{top:122px;left:50%;transform:translateX(-50%);padding:8px 14px;max-width:min(560px,52vw);display:none;border-color:rgba(255,182,39,.6);font:500 13px/1.4 Barlow,sans-serif}
+#note b{color:var(--amber);font:700 13px 'Barlow Condensed',sans-serif;display:block}
+#flash{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:.95;opacity:0;white-space:nowrap;z-index:3}
+#flash .big{font-size:clamp(64px,12vw,150px);letter-spacing:.01em}#flash .small{font-size:clamp(20px,2.6vw,32px);font-weight:600}
+#paused{right:14px;bottom:122px;padding:8px 14px;display:none;font:700 18px 'Barlow Condensed',sans-serif;color:var(--amber);border-color:rgba(255,182,39,.6)}
+#paused small{font:500 13px Barlow,sans-serif;color:var(--dim);margin-left:8px}
+#view{cursor:pointer}#view.free{cursor:grab}
+#edithint{left:50%;top:118px;transform:translateX(-50%);padding:8px 14px;max-width:min(640px,60vw);display:none;font:500 13px/1.45 Barlow,sans-serif;border-color:rgba(56,225,230,.6);pointer-events:auto}
+#edithint b{color:var(--cyan);font-family:'Barlow Condensed',sans-serif}
+#editwarn{color:var(--red);font-weight:600;margin-top:4px}
+#lcopytxt{width:100%;height:96px;margin-top:6px;font:12px/1.35 ui-monospace,monospace;background:#0f171d;color:var(--ink);border:1px solid var(--line);border-radius:4px}
+#map{top:14px;right:14px;padding:8px}
+#map canvas{display:block;width:300px;height:150px}
+#map .k{font-size:12px;color:var(--dim);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+#map .k b{font-weight:600}
+#banner{left:14px;bottom:122px;padding:6px 10px;font-size:13px;color:var(--amber);border-color:rgba(255,182,39,.45);max-width:290px}
+#vign{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(255,40,30,.0);transition:box-shadow .15s}
+#dock{position:fixed;left:0;right:0;bottom:0;padding:10px 14px 12px;background:linear-gradient(transparent,rgba(8,12,16,.92) 30%);display:flex;flex-direction:column;gap:8px}
+#chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.chip{flex:1 0 auto;min-width:96px;font:600 13px "Barlow Condensed",sans-serif;color:var(--dim);background:rgba(30,40,48,.85);border:1px solid var(--line);border-radius:5px;padding:6px 8px;text-align:left;cursor:pointer;min-height:44px;line-height:1.15}
+.chip small{display:block;font-weight:500;color:#6f8390}
+.chip.on{color:#10161b;background:var(--amber);border-color:var(--amber)}.chip.on small{color:#4a3a10}
+.chip.done{color:var(--ink)}
+#ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button.b{font:600 15px "Barlow Condensed",sans-serif;color:var(--ink);background:#1f2a31;border:1px solid var(--line);border-radius:5px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button.b:hover{background:#2a3740}button.b:focus-visible,.chip:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.b.pri{background:var(--amber);color:#111;border-color:var(--amber)}
+button.b.alt{border-color:rgba(255,77,66,.6)}
+button.b[aria-pressed=true]{background:#2c4a52;border-color:var(--cyan)}
+#ctl .sp{flex:1}
+#ctl .meta{font:500 13px Barlow,sans-serif;color:#7d909b}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0b1015;z-index:9}
+#load .box{text-align:center;font-family:"Barlow Condensed",sans-serif}
+#load h1{font-size:44px;margin:0 0 4px;line-height:1.05}
+#load p{color:var(--dim);margin:0 0 18px;font:15px Barlow,sans-serif}
+#load .pb{width:280px;height:6px;background:#1d272e;border-radius:3px;margin:0 auto;overflow:hidden}#load .pb div{height:100%;width:0;background:var(--amber)}
+#load .pct{margin-top:8px;color:var(--dim);font-size:14px}
+#start{display:none;margin-top:18px}
+@media (max-width:760px){#map{display:none}#note{top:auto;bottom:200px;max-width:88vw}#obj{max-width:62vw}#obj .h{font-size:20px}#grav .val{font-size:34px}#banner{display:none}#cap{bottom:150px;font-size:14px;max-width:calc(100vw - 28px)}.chip{min-width:84px}}
+@media (prefers-reduced-motion:reduce){#vign{transition:none}}
+body.clean .hud,body.clean #dock,body.clean #flash,body.clean #vign{display:none!important} /* capture: canvas only */
+</style>
+</head>
+<body>
+<div id="load"><div class="box"><h1>{{ROOM_NAME}}</h1><p>{{LOAD_TEXT}}</p><div class="pb"><div id="pbf"></div></div><div class="pct" id="pct">Loading room and characters…</div><button class="b pri" id="start">Play the scenario</button></div></div>
+<div id="view"></div>
+<div id="vign"></div>
+<div class="hud panel" id="grav"><div class="lab">Player gravity</div><div class="val" id="gv">1.0 g</div><div class="sub" id="gs">ship-down (−Z)</div></div>
+<div class="hud panel" id="press"><i id="pl"></i><span id="pt">Pressure lock: red</span></div>
+<div class="hud panel" id="bar"><div class="t" id="bart">Hold</div><div class="track"><div class="fill" id="bf"></div></div></div>
+<div class="hud panel" id="obj"><div class="n" id="on">Beat 1 of 11</div><div class="h" id="oh">Enter the freight deck</div><div class="w">Intended gameplay visualization · not build capture</div></div>
+<div id="flash"><div class="big" id="fb"></div><div class="small" id="fs"></div></div>
+<div class="hud panel" id="cap">…</div>
+<div class="hud panel" id="edithint"><b>EDIT LAYOUT</b> · {{EDIT_HINT}} · drag empty space to orbit · press <b>Edit layout</b> again to replay this beat with the new layout<div id="editwarn"></div><textarea id="lcopytxt" readonly hidden></textarea></div>
+<div class="hud panel" id="paused">❚❚ PAUSED<small>click the scene to resume</small></div>
+<div class="hud panel" id="note"><b>Changed from the brief</b><span id="nt"></span></div>
+<div class="hud panel" id="map"><canvas id="mc" width="600" height="300"></canvas><div class="k"><span><b style="color:#38e1e6">●</b> player</span><span><b style="color:#ff4d42">●</b> robot</span><span><b style="color:#ffb627">■</b> control</span><span>top view · north up</span></div></div>
+<div id="dock">
+  <div id="chips" role="tablist" aria-label="Beats"></div>
+  <div id="ctl">
+    <button class="b" id="prev" aria-label="Previous beat">◀</button>
+    <button class="b pri" id="play">Pause</button>
+    <button class="b" id="next" aria-label="Next beat">▶</button>
+    <button class="b" id="spd">Speed 1×</button>
+    <button class="b alt" id="fail">{{FAIL_LABEL}}</button>
+    <button class="b" id="free">Free camera</button>
+    <button class="b" id="snd" aria-pressed="true">Sound on</button>
+    <button class="b" id="edit" aria-pressed="false">Edit layout</button>
+    <button class="b" id="lreset" hidden>Reset layout</button>
+    <button class="b" id="lcopy" hidden>Copy layout</button>
+    <span class="sp"></span>
+    <span class="meta">{{META}}</span>
+  </div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+/*{{SCRIPT}}*/
+</script>
+</body>
+</html>

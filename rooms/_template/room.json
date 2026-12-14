@@ -1,0 +1,8 @@
+{
+  "TITLE": "CHIBA R1 · New Room",
+  "ROOM_NAME": "New Room",
+  "LOAD_TEXT": "CHIBA R1 · Room N · intended gameplay visualization, not build capture.<br>Layout from the {{REV}} blockout ({{PLATE_NO}}); timings and distances are tuning proposals.",
+  "EDIT_HINT": "drag the covers on the floor (height is locked)",
+  "FAIL_LABEL": "Show failure case",
+  "META": "Room owner: NAME · {{PLATE}} · {{SIZE}}"
+}
